@@ -1,22 +1,9 @@
 <div dir="rtl">
 
-<p align="center">
-  <img src="assets/social-preview.png" alt="تنخواهی" width="640">
-</p>
-
 # تنخواهی
 
 اپلیکیشن وب فارسی برای **ثبت هزینه و دریافتی تنخواه** همراه با **عکس رسید و فاکتور**.
 همه‌چیز روی همان گوشی یا مرورگر ذخیره می‌شود؛ سرور و حساب کاربری ندارد.
-
-<p align="center">
-  <img src="docs/screenshots/01-list.png" width="200" alt="لیست">
-  <img src="docs/screenshots/02-report.png" width="200" alt="گزارش و نمودار">
-  <img src="docs/screenshots/03-add.png" width="200" alt="ثبت">
-  <img src="docs/screenshots/04-settings-dark.png" width="200" alt="تنظیمات، حالت تیره">
-</p>
-
-> تصاویر بالا با داده‌ی نمونه گرفته شده‌اند.
 
 ## امکانات
 
@@ -24,81 +11,67 @@
 - پیوست چند عکس به هر ردیف؛ عکس همیشه داخل خود ردیف نگه داشته می‌شود
 - **اسکن** با دوربین یا گالری: برش با چهار گوش، فیلتر سیاه‌وسفید (سند) یا رنگی، چرخش
 - هشدار قرمز برای هزینه‌ی **بدون رسید** و فیلتر «بدون رسید»
+- **پوشه‌های تحویل به حسابداری:** چند هزینه را انتخاب کنید، نام پوشه بدهید، و هر وقت خواستید پوشه (اکسل با لینک به عکس‌ها + خود عکس‌ها) را ذخیره یا ارسال کنید
+- پیش‌نویس فرم ثبت با جابه‌جایی بین تب‌ها پاک نمی‌شود
 - لیست فشرده و خطی با تصویر کوچک، **انتخاب و حذف دسته‌ای**
 - علامت **تحویل حسابداری** (تکی یا دسته‌ای)
 - دسته‌بندی‌ها: افزودن، **ویرایش نام** (ردیف‌های قبلی هم به‌روز می‌شوند)، **جابجایی** و حذف
 - گزارش بین دو تاریخ، با انتخاب هزینه/دریافتی و وضعیت تحویل
 - نمودار ستونی هزینه‌ی هر ماه و نمودار خطی میانگین مبلغ هر هزینه در هر ماه
-- خروجی **اکسل** (دو برگه: ردیف‌ها و جمع هر دسته)، **ZIP** (اکسل + عکس‌ها) و اشتراک‌گذاری با برنامه‌های دیگر
+- خروجی **اکسل** (دو برگه)، **ZIP** (اکسل + عکس‌ها) و اشتراک‌گذاری با برنامه‌های دیگر
 - **پشتیبان‌گیری و بازیابی** (فایل JSON)
-- حالت روشن / تیره / خودکار، و چهار رنگ تم
-- نصب روی صفحه‌ی اصلی (PWA) و کارکرد آفلاین پس از اولین اجرا
+- حالت روشن / تیره / خودکار و چهار رنگ تم
+- نصب روی صفحه‌ی اصلی (PWA)، کارکرد آفلاین، و **APK اندروید**
 
-## اجرا
+## APK برای همکاران
 
-نیازی به build نیست؛ فایل‌ها ساده‌اند (HTML + CSS + JavaScript).
+APK با **GitHub Actions** ساخته می‌شود (workflow به نام *Build Android APK*): با هر push روی `main` یا هر تگ `v*`، یک Release با فایل APK ساخته می‌شود.
 
-```bash
-git clone https://github.com/<username>/tankhahi.git
-cd tankhahi
-python3 -m http.server 8080
-# سپس http://localhost:8080 را باز کنید
-```
+- آخرین نسخه: `https://github.com/aqpeyman/tankhahi/releases/latest`
+- وضعیت ساخت: تب **Actions** مخزن
 
-Service Worker فقط روی `https` یا `localhost` فعال می‌شود؛ باز کردن مستقیم `index.html` از روی دیسک هم کار می‌کند ولی بدون حالت آفلاین.
+### نصب
 
-## انتشار روی GitHub Pages
+1. فایل APK را از Release دانلود کنید.
+2. اجازه‌ی «نصب از منبع ناشناس» را برای مرورگر یا فایل‌منیجر بدهید.
+3. اگر Play Protect هشدار داد، گزینه‌ی «Install anyway» را بزنید.
 
-1. مخزن را روی GitHub بسازید و کد را روی شاخه‌ی `main` بفرستید.
-2. در **Settings ← Pages**، بخش **Source** را روی **GitHub Actions** بگذارید.
-3. با هر push، فایل `.github/workflows/pages.yml` برنامه را منتشر می‌کند.
-4. نشانی نهایی چیزی شبیه `https://<username>.github.io/tankhahi/` است.
+### کلید امضای ثابت (مهم)
 
-## نصب روی گوشی
-
-- **اندروید (Chrome):** منو ← Install app
-- **آیفون (Safari):** Share ← Add to Home Screen
-
-یک بار با اینترنت باز کنید تا کتابخانه‌ها و فونت ذخیره شوند.
-
-## ساخت APK و توزیع بین همکاران
-
-APK با **GitHub Actions** ساخته می‌شود (برنامه با Capacitor داخل یک پوسته‌ی اندروید قرار می‌گیرد). روی گوشی، خروجی‌های اکسل / ZIP / پشتیبان از منوی اشتراک‌گذاری اندروید می‌روند تا بتوانید در Drive یا Files ذخیره کنید یا برای تلگرام و واتساپ بفرستید.
-
-### یک‌بار برای همیشه: کلید امضا
-
-اگر APK هر بار با کلید متفاوتی امضا شود، همکارانتان برای به‌روزرسانی باید برنامه را پاک کنند و **داده‌هایشان از بین می‌رود**. پس یک کلید ثابت بسازید:
+بدون کلید ثابت، هر build با کلید debug تازه امضا می‌شود و نصب روی نسخه‌ی قبلی خطا می‌دهد (و برای نصب باید برنامه پاک شود و **داده‌ها از بین می‌رود**). برای کلید ثابت:
 
 ```bash
 bash scripts/make-keystore.sh
 ```
 
-سپس در GitHub ← Settings ← Secrets and variables ← Actions این چهار Secret را بسازید:
+سپس در Settings ← Secrets and variables ← Actions چهار Secret بسازید:
 `ANDROID_KEYSTORE_BASE64`، `KEYSTORE_PASSWORD`، `KEY_ALIAS`، `KEY_PASSWORD`.
-فایل `tankhahi-release.jks` را جای امن نگه دارید و در مخزن نگذارید (در `.gitignore` هست).
-
-### ساخت هر نسخه
-
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-بعد از چند دقیقه، فایل APK در **Releases** مخزن (و در Actions ← Artifacts) هست. می‌توانید بدون تگ هم از Actions ← Build Android APK ← Run workflow اجرا کنید.
-
-### نصب برای همکاران
-
-1. فایل APK را از صفحه‌ی Release دانلود کنند.
-2. هنگام نصب، اجازه‌ی «نصب از منبع ناشناس» را برای مرورگر یا فایل‌منیجر بدهند.
-3. اگر Google Play Protect هشدار داد، برای APK داخلی و امضاشده‌ی خودتان می‌توانند «Install anyway» را بزنند.
-4. برای به‌روزرسانی، APK جدید را روی نسخه‌ی قبلی نصب کنند؛ داده‌ها می‌مانند (به شرط امضای یکسان).
+فایل `tankhahi-release.jks` را جای امن نگه دارید و داخل مخزن نگذارید (در `.gitignore` هست).
 
 ### نکته‌ها
 
-- `appId` در `capacitor.config.json` برابر `app.tankhahi` است؛ قبل از اولین انتشار آن را با دامنه‌ی خودتان عوض کنید (بعداً تغییرش یعنی برنامه‌ی جدید).
-- Workflow ساخت APK با خود من اجرا نشده و در این محیط امتحان نشده است؛ اگر در اولین اجرا خطایی داد، لاگ مرحله‌ی Actions را ببینید.
-- بعد از اولین `npm install` محلی، فایل `package-lock.json` را هم commit کنید تا نسخه‌ی وابستگی‌ها ثابت بماند.
-- راه بدون کد: بعد از انتشار روی GitHub Pages، نشانی آن را در [PWABuilder](https://www.pwabuilder.com) بدهید و بسته‌ی Android بگیرید.
+- `appId` در `capacitor.config.json` برابر `app.tankhahi` است؛ قبل از انتشار گسترده با دامنه‌ی خودتان عوض کنید.
+- در APK، دکمه‌ی بازگشت اندروید ابتدا پنجره‌ها و صفحه را می‌بندد و برای خروج باید دو بار زده شود.
+- در APK، ذخیره‌ی فایل‌ها پنجره‌ی «ذخیره در...» (انتخاب محل) را باز می‌کند؛ اگر پلاگین بومی `android-src/SaveFilePlugin.java` در build مشکل ایجاد کند، workflow بدون آن دوباره می‌سازد و ذخیره از راه منوی اشتراک‌گذاری انجام می‌شود.
+- دوربین از پلاگین Capacitor Camera استفاده می‌کند (و در صورت نبودن، از انتخاب فایل مرورگر).
+- بعد از اولین `npm install` محلی، فایل `package-lock.json` را commit کنید تا نسخه‌ی وابستگی‌ها ثابت بماند.
+- اگر مخزن خصوصی است، برای دانلود Release باید به آن دسترسی داشت.
+
+## اجرای محلی
+
+```bash
+npm install
+pip install playwright && python -m playwright install chromium
+npm run build:web          # پوشه‌ی www: برنامه + آیکون‌ها + فونت وزیرمتن
+cd www && python3 -m http.server 8080
+# سپس http://localhost:8080 را باز کنید
+```
+
+آیکون‌ها و فونت در زمان build ساخته می‌شوند (`scripts/make-icons.py` و بسته‌ی npm‌ی `vazirmatn`) و داخل مخزن نیستند.
+
+## GitHub Pages (اختیاری)
+
+Workflow به نام *Deploy to GitHub Pages* فقط دستی اجرا می‌شود. در Settings ← Pages، Source را روی **GitHub Actions** بگذارید و سپس آن را از تب Actions اجرا کنید. (برای مخزن خصوصی، Pages به طرح پولی نیاز دارد.)
 
 ## ساختار
 
@@ -106,21 +79,17 @@ git push origin v1.0.0
 index.html              کل برنامه (HTML/CSS/JS)
 manifest.webmanifest    تنظیمات نصب‌پذیری
 sw.js                   Service Worker (کش آفلاین)
-icons/                  آیکون برنامه
-assets/                 لوگو و تصویر معرفی
-fonts/                  فایل فونت وزیرمتن (Medium) و توضیح مجوز
-android-res/            آیکون و اسپلش اندروید (روی پروژه‌ی تولیدشده کپی می‌شود)
-scripts/                اسکریپت‌های ساخت وب، پچ اندروید و امضای APK
 capacitor.config.json   تنظیمات پوسته‌ی اندروید
-package.json            وابستگی‌های Capacitor
-docs/screenshots/       تصاویر README
-.github/workflows/      انتشار روی GitHub Pages و ساخت APK
+package.json            وابستگی‌ها (Capacitor، فونت وزیرمتن)
+android-src/            پلاگین بومی ذخیره‌ی فایل (اندروید)
+scripts/                ساخت وب و آیکون، پچ اندروید، ساخت و امضای APK
+.github/workflows/      ساخت APK و انتشار Pages
 ```
 
 ## داده‌ها
 
 - ردیف‌ها و عکس‌ها در **IndexedDB** مرورگر ذخیره می‌شوند؛ دسته‌بندی‌ها و تنظیمات ظاهر در `localStorage`.
-- داده‌ها روی هر دستگاه جدا هستند و همگام‌سازی ندارند. از تب «تنظیمات» نسخه‌ی پشتیبان بگیرید.
+- داده‌ها روی هر دستگاه جدا هستند و همگام‌سازی ندارند؛ از تب «تنظیمات» نسخه‌ی پشتیبان بگیرید.
 - تاریخ‌ها به‌صورت متن شمسی `yyyy/mm/dd` ذخیره می‌شوند.
 - قالب فایل پشتیبان:
 
@@ -133,23 +102,21 @@ docs/screenshots/       تصاویر README
 
 ## محدودیت‌ها
 
-- کتابخانه‌های اکسل و ZIP از CDN بارگذاری می‌شوند و در اولین اجرا اینترنت لازم است. فونت وزیرمتن داخل `index.html` قرار دارد و نیاز به اینترنت ندارد.
-- فقط وزن Medium فونت داخل برنامه است؛ تیترها و مبلغ‌ها با ضخیم‌سازی مرورگر نمایش داده می‌شوند. برای وزن‌های واقعی، فایل‌های Bold/ExtraBold را اضافه کنید.
-- آیکون برنامه بدون پس‌زمینه است؛ بعضی لانچرها (مثلاً آیفون) پشت آن رنگ سیاه یا سفید می‌گذارند.
-- اسکن، تشخیص خودکار لبه‌ی کاغذ ندارد؛ چهار گوش را با دست تنظیم می‌کنید.
+- کتابخانه‌های اکسل و ZIP از CDN بارگذاری می‌شوند و در اولین اجرا اینترنت لازم است.
+- اسکن تشخیص خودکار لبه‌ی کاغذ ندارد؛ چهار گوش را با دست تنظیم می‌کنید.
 - عکس‌ها داخل فایل اکسل قرار نمی‌گیرند؛ شماره‌ی ردیف و نام فایل عکس در اکسل نوشته می‌شود و بسته‌ی ZIP خود عکس‌ها را دارد.
 - مبلغ‌ها بدون واحد ذخیره می‌شوند (تومان یا ریال، به انتخاب شما).
 
 ## وابستگی‌ها
 
-[SheetJS](https://sheetjs.com) 0.18.5 (Apache-2.0) · [JSZip](https://stuk.github.io/jszip/) 3.10.1 (MIT) · [Vazirmatn](https://github.com/rastikerdar/vazirmatn) (SIL OFL 1.1؛ متن مجوز را از مخزن فونت کنار فایل در `fonts/` بگذارید)
+[SheetJS](https://sheetjs.com) 0.18.5 (Apache-2.0) · [JSZip](https://stuk.github.io/jszip/) 3.10.1 (MIT) · [Capacitor](https://capacitorjs.com) (MIT) · [Vazirmatn](https://github.com/rastikerdar/vazirmatn) (SIL OFL 1.1)
 
 ## مجوز
 
-MIT — فایل `LICENSE` را ببینید و نام خود را در آن بنویسید.
+MIT — فایل `LICENSE` را ببینید.
 
 ---
 
-**English:** Tankhahi is a Persian, offline-first PWA for tracking petty-cash expenses and income with receipt photos, a document scanner, monthly charts and Excel/ZIP export. No backend — data stays in the browser (IndexedDB).
+**English:** Tankhahi is a Persian, offline-first PWA (with an Android APK build via GitHub Actions) for tracking petty-cash expenses and income with receipt photos, a document scanner, monthly charts and Excel/ZIP export. No backend — data stays on the device (IndexedDB).
 
 </div>

@@ -3,6 +3,7 @@ name: Build Android APK
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     tags: ['v*']
 
 permissions:
@@ -12,7 +13,7 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     env:
-      VERSION_NAME: ${{ github.ref_name }}
+      VERSION_NAME: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('build-{0}', github.run_number) }}
       VERSION_CODE: ${{ github.run_number }}
       KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
       KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -30,8 +31,15 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Install dependencies
-        run: npm install
+        run: |
+          npm install
+          pip install playwright
+          python -m playwright install --with-deps chromium
 
       - name: Build web assets
         run: bash scripts/build-web.sh
@@ -45,11 +53,8 @@ jobs:
       - name: Sync
         run: npx cap sync android
 
-      - name: Build release (unsigned)
-        working-directory: android
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleRelease
+      - name: Build APK
+        run: bash scripts/build-apk.sh
 
       - name: Sign APK
         run: bash scripts/sign-apk.sh
@@ -59,8 +64,10 @@ jobs:
           name: tankhahi-apk
           path: out/*.apk
 
-      - name: Attach to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.VERSION_NAME }}
+          name: ${{ env.VERSION_NAME }}
+          target_commitish: ${{ github.sha }}
           files: out/*.apk
